@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Clan Chaos Chasers – Clan de Juegos</title>
+    <meta name="description"
+        content="Clan Chaos Chasers: comunidad de jugadores competitivos y casuales. Únete, participa en eventos y forma parte del equipo." />
+    <style>
+        :root {
+            --bg: #0f1724;
+            --card: #0b1220;
+            --accent: #7c3aed;
+            --muted: #9aa4b2;
+            --glass: rgba(255, 255, 255, 0.03);
+            --radius: 12px;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(1200px 600px at 10% 10%, rgba(124, 58, 237, 0.12), transparent 6%),
+                linear-gradient(180deg, rgba(10, 12, 16, 1), rgba(8, 10, 14, 1) 60%);
+            color: #e6eef8;
+            font-size: 16px;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+            padding: 24px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto
+        }
+
+        header {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), #06b6d4);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            font-size: 20px;
+            box-shadow: 0 6px 18px rgba(124, 58, 237, 0.18), inset 0 -6px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        nav {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        nav a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        nav a:hover {
+            color: #fff;
+            background: var(--glass)
+        }
+
+        main {
+            display: grid;
+            gap: 20px
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.015));
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+        }
+
+        h1 {
+            margin: 0 0 8px 0;
+            font-size: 28px
+        }
+
+        p.lead {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        .cta {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px
+        }
+
+        .btn {
+            background: linear-gradient(90deg, var(--accent), #06b6d4);
+            border: none;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05)
+        }
+
+        .btn.ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            color: var(--muted)
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+            padding: 18px;
+            border-radius: 12px;
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .stat {
+            background: var(--card);
+            padding: 10px;
+            border-radius: 10px;
+            min-width: 120px;
+            text-align: center
+        }
+
+        .stat b {
+            display: block;
+            font-size: 18px;
+            color: #fff
+        }
+
+        section {
+            display: grid;
+            gap: 12px
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .player {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .player:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.2);
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: #001021;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .meta small {
+            display: block;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        .tags {
+            margin-top: 8px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 6px 8px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        .card-preview {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+            max-width: 400px;
+            background: linear-gradient(180deg, rgba(15, 23, 36, 0.98), rgba(11, 18, 32, 0.98));
+            border-radius: 16px;
+            border: 2px solid rgba(124, 58, 237, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            overflow: hidden;
+        }
+
+        .card-preview.show {
+            opacity: 1
+        }
+
+        .card-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            max-height: 500px;
+        }
+
+        .card-preview .fallback {
+            padding: 80px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(6, 182, 212, 0.15));
+            color: var(--muted);
+        }
+
+        .card-preview .fallback-icon {
+            font-size: 64px;
+            margin-bottom: 12px;
+        }
+
+        .events .event {
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.06), transparent);
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        footer {
+            margin-top: 24px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer small {
+            color: var(--muted)
+        }
+
+        footer a {
+            color: var(--muted);
+            text-decoration: none
+        }
+
+        footer a:hover {
+            color: #fff
+        }
+
+        .admin-link {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: linear-gradient(90deg, #7c3aed, #06b6d4);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+            transition: transform 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admin-link:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width:880px) {
+            .hero {
+                grid-template-columns: 1fr;
+                align-items: stretch
+            }
+
+            nav {
+                display: none
+            }
+
+            .admin-link {
+                bottom: 16px;
+                right: 16px;
+                font-size: 14px;
+                padding: 10px 16px
+            }
+
+            .card-preview {
+                max-width: 90vw
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <a class="brand" href="#">
+                <div class="logo">CC</div>
+                <div>
+                    <div style="font-weight:700">Clan Chaos Chasers</div>
+                    <div style="font-size:13px;color:var(--muted)">Unidad • Estrategia • Diversión</div>
+                </div>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <a href="#about">Sobre</a>
+                <a href="#roster">Miembros</a>
+                <a href="#events">Eventos</a>
+                <a href="#join">Unirse</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="hero-card hero">
+                <div>
+                    <h1>Clan Chaos Chasers – Comunidad de jugadores</h1>
+                    <p class="lead">Somos un clan de Among Us dedicado a jugar, competir y divertirnos. Realizamos
+                        diferentes modos de juego y dinámicas para convivir entre todos.</p>
+
+                    <div class="cta">
+                        <a class="btn" href="#join">Unirse ahora</a>
+                        <a class="btn ghost" href="#events">Próximos eventos</a>
+                    </div>
+
+                    <div id="about" style="margin-top:18px">
+                        <h2 style="font-size:16px;margin:0 0 8px 0">Qué hacemos</h2>
+                        <p style="margin:0;color:var(--muted)">Jugamos, compartimos, salas casuales y participación en
+                            salas. Fomentamos respeto, comunicación y trabajo en equipo.</p>
+                    </div>
+                </div>
+
+                <aside class="sidebar" aria-label="Estadísticas rápidas">
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                        <div class="stats">
+                            <div class="stat"><b id="totalMembers">0</b><small>Miembros</small></div>
+                            <div class="stat"><b>4</b><small>Divisiones</small></div>
+                            <div class="stat"><b>3</b><small>Eventos/mo</small></div>
+                        </div>
+
+                        <div style="margin-top:6px">
+                            <h3 style="margin:0 0 6px 0;font-size:14px">Hora del clan</h3>
+                            <small class="muted">Miércoles y Sábados • 20:00</small>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Roster / Miembros -->
+            <section id="roster">
+                <h2 style="margin:0 0 8px 0">Miembros destacados</h2>
+                <div id="rosterGrid" class="grid" aria-live="polite">
+                    <!-- Member cards generated by JS -->
+                </div>
+            </section>
+
+            <section id="events" class="events">
+                <h2 style="margin:0 0 8px 0">Próximos eventos</h2>
+                <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+                    <div class="event">
+                        <strong>Sala Cambiaformas</strong>
+                        <div style="color:var(--muted);font-size:13px;margin-top:6px">Todos los Lunes · 19:00 ·
+                            Info: Grupo "CODIGOS"</div>
+                    </div>
+                    <div class="event">
+                        <strong>Sala Vampira</strong>
+                        <div style="color:var(--muted);font-size:13px;margin-top:6px">Todos los días · 00:00 · Info:
+                            Grupo "CODIGOS"
+                        </div>
+                    </div>
+                    <div class="event">
+                        <strong>Noche casual</strong>
+                        <div style="color:var(--muted);font-size:13px;margin-top:6px">Todos los días · 20:00 · Todos son
+                            bienvenidos</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="join">
+                <h2 style="margin:0 0 8px 0">Únete al clan</h2>
+                <div style="display:grid;grid-template-columns:1fr 320px;gap:12px">
+                    <div
+                        style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:24px;border-radius:12px">
+                        <h3 style="margin:0 0 12px 0">¿Cómo unirme?</h3>
+                        <ol style="color:var(--muted);line-height:1.8;padding-left:20px">
+                            <li>Únete a nuestra comunidad en WhatsApp usando el enlace al lado</li>
+                            <li>Preséntate en el grupo de lobby</li>
+                            <li>L@s administrador@s te daran a conocer las reglas</li>
+                            <li>Sigue las indicaciones que se te darán</li>
+                        </ol>
+                        <p style="margin:16px 0 0 0;color:var(--muted);font-size:14px">
+                            Buscamos jugadores comprometidos que respeten a sus compañeros y disfruten el trabajo en
+                            equipo. ¡Todos son bienvenidos!
+                        </p>
+                    </div>
+
+                    <aside style="background:var(--card);padding:20px;border-radius:12px">
+                        <h3 style="margin:0 0 12px 0;font-size:16px">Contacto</h3>
+                        <p style="margin:0;color:var(--muted);font-size:14px">
+                            <a href="https://chat.whatsapp.com/FzvUDR461pbGvB1Iy8R8oo?mode=hqrt1&utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGnZAydGmcFjcFpGQBOfgZQTuUjV8iWRzZ7bHRcSRiyNNGQyeVWqLnk2uhQ7sU_aem_yIWIgSWsBl2C-OvGesTfvQ" target="_blank" rel="noopener"
+                                style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit">
+                                <span aria-hidden="true"
+                                    style="width:28px;height:28px;display:inline-grid;place-items:center;background:#25D366;border-radius:6px;flex-shrink:0">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                        <path
+                                            d="M20.52 3.48A11.94 11.94 0 0012 0C5.37 0 .01 5.36.01 12c0 2 0.53 3.95 1.53 5.67L0 24l6.45-1.66A11.94 11.94 0 0012 24c6.63 0 12-5.36 12-12 0-3.2-1.25-6.2-3.48-8.52zM12 21.5c-2.04 0-3.95-.6-5.57-1.63l-.4-.25-3.83 1 1.03-3.73-.26-.39A9.5 9.5 0 012.5 12c0-5.24 4.26-9.5 9.5-9.5s9.5 4.26 9.5 9.5S17.24 21.5 12 21.5z"
+                                            fill="#fff" />
+                                        <path
+                                            d="M17.2 14.1c-.3-.15-1.77-.87-2.05-.97-.28-.1-.48-.15-.68.15s-.78.97-.95 1.17c-.17.2-.34.22-.63.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.45-.51.15-.17.2-.28.3-.47.1-.2 0-.37-.05-.52-.05-.15-.68-1.65-.93-2.25-.24-.59-.48-.51-.66-.52-.17-.01-.37-.01-.57-.01s-.52.07-.79.37c-.27.3-1.03 1.01-1.03 2.46s1.06 2.86 1.21 3.06c.15.2 2.09 3.2 5.07 4.49 2.98 1.29 3.23 1.1 3.81 1.03.58-.07 1.77-.72 2.02-1.41.25-.69.25-1.28.17-1.41-.08-.12-.28-.2-.58-.35z"
+                                            fill="#fff" />
+                                    </svg>
+                                </span>
+                                WhatsApp: <strong style="color:#fff">厄 𝐂𝐇𝐀𝐎𝐒 𝐂𝐇𝐀𝐒𝐄𝐑𝐒 厄</strong>
+                            </a>
+                        </p>
+                        <p style="margin:12px 0;color:var(--muted);font-size:14px">
+                            <a href="https://www.instagram.com/chaos.chasers.au/" target="_blank" rel="noopener"
+                                style="color:inherit;text-decoration:none;margin-right:12px">📸 Instagram</a>
+                            <a href="#" onclick="copyContact(); return false;"
+                                style="color:inherit;text-decoration:none">💬 Discord<strong
+                                    style="color:#fff"></strong></a>
+                        </p>
+                    </aside>
+                </div>
+            </section>
+
+            <footer>
+                <small>© 2025 Clan Chaos Chasers – Hecho por el Programador del clan</small>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Card Preview Tooltip -->
+    <div id="cardPreview" class="card-preview"></div>
+
+    <script>
+        // ============= DATOS DE MIEMBROS (MISMO ARRAY QUE EN ADMIN) =============
+        // IMPORTANTE: Este array debe ser EXACTAMENTE IGUAL al del archivo admin
+        const members = [
+           
+            {
+                id: 1,
+                name: "Enyerly",
+                nickname: "Bella",
+                role: "Fundadora, Administradora",
+                country: "Venezuela",
+                age: 21,
+                cardImage: "Bella.jpeg"
+            },
+             {
+                id: 2,
+                name: "Alexander",
+                nickname: "Momonkun",
+                role: "Programador, Hoster",
+                country: "Colombia",
+                age: 19,
+                cardImage: "Momonkun.jpeg"
+            },
+            {
+                id: 3,
+                name: "Andy",
+                nickname: "Imancy",
+                role: "Administradora",
+                country: "Mexico",
+                age: 25,
+                cardImage: "Andy.jpeg"
+            },
+            {
+                id: 4,
+                name: "Angela",
+                nickname: "Linda",
+                role: "Hoster",
+                country: "Venezuela",
+                age: 21,
+                cardImage: "Linda.jpeg"
+            },
+            {
+                id: 5,
+                name: "Maria Jose",
+                nickname: "Majo",
+                role: "Moderadora",
+                country: "Mexico",
+                age: 21,
+                cardImage: "Majo.jpeg"
+            },
+            {
+              id: 6,
+                name: "Magaly",
+                nickname: "MAVERICK",
+                role: "Moderadora",
+                country: "Mexico",
+                age: 31,
+                cardImage: "Maverick.jpeg"
+            },
+            {
+                id: 7,
+                name: "Safia",
+                nickname: "Missy",
+                role: "Hoster",
+                country: "Ucrania/España",
+                age: 18,
+                cardImage: "Missy.jpeg"
+            },
+            {
+                id: 0,
+                name: "",
+                nickname: "",
+                role: "",
+                country: "",
+                age: 0,
+                cardImage: ""
+            }
+        ];
+
+        // ============= CONFIGURACIÓN =============
+        const avatarColors = [
+            'linear-gradient(135deg,#3b82f6,#06b6d4)',
+            'linear-gradient(135deg,#ec4899,#8b5cf6)',
+            'linear-gradient(135deg,#f59e0b,#ef4444)',
+            'linear-gradient(135deg,#10b981,#06b6d4)',
+            'linear-gradient(135deg,#6366f1,#ec4899)',
+            'linear-gradient(135deg,#14b8a6,#3b82f6)'
+        ];
+
+        let cardPreviewTimeout;
+        const cardPreview = document.getElementById('cardPreview');
+
+        function showCardPreview(member, cardElement) {
+            clearTimeout(cardPreviewTimeout);
+
+            cardPreviewTimeout = setTimeout(() => {
+                if (member.cardImage && member.cardImage.trim().length > 0) {
+                    cardPreview.innerHTML = `<img src="${member.cardImage}" alt="Tarjeta de ${member.nickname || member.name}" onerror="this.parentElement.innerHTML='<div class=\\'fallback\\'><div class=\\'fallback-icon\\'>📇</div><div>Error al cargar imagen</div></div>'" />`;
+                } else {
+                    cardPreview.innerHTML = `
+                        <div class="fallback">
+                            <div class="fallback-icon">📇</div>
+                            <div>Sin tarjeta de presentación</div>
+                        </div>
+                    `;
+                }
+
+                positionPreview(cardElement);
+                cardPreview.classList.add('show');
+            }, 200);
+        }
+
+        function hideCardPreview() {
+            clearTimeout(cardPreviewTimeout);
+            cardPreview.classList.remove('show');
+        }
+
+        function positionPreview(element) {
+            const rect = element.getBoundingClientRect();
+            const previewWidth = 400;
+            const previewHeight = 300;
+
+            let left = rect.right + 20;
+            let top = rect.top;
+
+            if (left + previewWidth > window.innerWidth) {
+                left = rect.left - previewWidth - 20;
+            }
+
+            if (top + previewHeight > window.innerHeight) {
+                top = window.innerHeight - previewHeight - 20;
+            }
+
+            if (top < 20) top = 20;
+            if (left < 20) left = 20;
+
+            cardPreview.style.left = left + 'px';
+            cardPreview.style.top = top + 'px';
+        }
+
+        function renderRoster() {
+            const grid = document.getElementById('rosterGrid');
+
+            grid.innerHTML = '';
+
+            if (members.length === 0) {
+                grid.innerHTML = `
+                    <div style="grid-column:1/-1;text-align:center;padding:48px;color:var(--muted);background:rgba(255,255,255,0.02);border-radius:12px">
+                        <p style="margin:0">No hay miembros registrados aún.</p>
+                        <p style="margin:8px 0 0 0;font-size:14px">
+                            Agrega miembros en el código del array "members".
+                        </p>
+                    </div>
+                `;
+                document.getElementById('totalMembers').textContent = '0';
+                return;
+            }
+
+            members.forEach((member, index) => {
+                const card = document.createElement('article');
+                card.className = 'player';
+
+                const avatar = document.createElement('div');
+                avatar.className = 'avatar';
+                avatar.style.background = avatarColors[index % avatarColors.length];
+                avatar.textContent = (member.name || '?').charAt(0).toUpperCase();
+
+                const info = document.createElement('div');
+                info.style.flex = '1';
+                info.style.minWidth = '0';
+
+                const nameDiv = document.createElement('div');
+                nameDiv.style.fontWeight = '700';
+                nameDiv.textContent = member.name || 'Sin nombre';
+
+                const meta = document.createElement('div');
+                meta.className = 'meta';
+                const metaSmall = document.createElement('small');
+
+                let metaText = [];
+                if (member.role) metaText.push('Rol: ' + member.role);
+                if (member.age) metaText.push(member.age + ' años');
+                if (member.country) metaText.push(member.country);
+
+                metaSmall.textContent = metaText.join(' · ') || 'Miembro del clan';
+                meta.appendChild(metaSmall);
+
+                info.appendChild(nameDiv);
+                info.appendChild(meta);
+
+                card.appendChild(avatar);
+                card.appendChild(info);
+
+                // Add hover events for card preview
+                card.addEventListener('mouseenter', () => showCardPreview(member, card));
+                card.addEventListener('mouseleave', hideCardPreview);
+                card.addEventListener('mousemove', () => positionPreview(card));
+
+                grid.appendChild(card);
+            });
+
+            // Update counter
+            document.getElementById('totalMembers').textContent = members.length;
+        }
+
+        function copyContact() {
+            const text = 'chaos-chasers#1234';
+            navigator.clipboard?.writeText(text).then(() => {
+                alert('Discord copiado al portapapeles: ' + text);
+            }).catch(() => {
+                alert('No se pudo copiar. Discord: ' + text);
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRoster();
+        });
+    </script>
+</body>
+
+</html>
